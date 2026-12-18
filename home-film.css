@@ -1,0 +1,7 @@
+/* Leave the video visible to Safari before playback; use the same cover image. */
+.hero > #film { opacity: 1; transition: none; }
+.hero > #film:not(.ready) { object-position: 72% 50%; }
+.hero > #film.film-unavailable { visibility: hidden; }
+@media (max-width:640px) {
+  .hero > #film:not(.ready) { object-position: 50% 50%; }
+}

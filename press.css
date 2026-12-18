@@ -1,0 +1,33 @@
+/* A small, consistent press cue without changing hit areas or delaying navigation. */
+:is(button, summary, a:is(.pill,.ghost,.route,.play-card,.footer-visit,.entry-home,.portal-button,.portal-help,.club-top-action,.club-contact-primary,.club-contact-secondary,.member-button,.atlas-action,.atlas-person), #mobil-menu nav a) {
+  touch-action: manipulation;
+}
+[data-crea-pressed] {
+  animation: crea-press-in 75ms cubic-bezier(.22,.68,.3,1) both;
+}
+[data-crea-pressed="release"] {
+  animation: crea-press-out 155ms cubic-bezier(.18,.8,.35,1) both;
+}
+@keyframes crea-press-in {
+  from { scale: 1; filter: brightness(1); }
+  to { scale: .985; filter: brightness(.94); }
+}
+@keyframes crea-press-out {
+  from { scale: .985; filter: brightness(.94); }
+  to { scale: 1; filter: brightness(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-crea-pressed] { animation: none !important; }
+  [data-crea-pressed="down"] { filter: brightness(.94); }
+}
+/* Reuse the site's plus/minus affordance instead of the native disclosure arrow. */
+.portal-test summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5em;
+  list-style: none;
+}
+.portal-test summary::-webkit-details-marker { display: none; }
+.portal-toggle-mark::before { content: "+"; }
+.portal-test[open] > summary .portal-toggle-mark::before { content: "−"; }

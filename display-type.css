@@ -1,0 +1,68 @@
+/* Same Turkish-capable headline face in every browser. Loaded by the homepage only. */
+@font-face {
+  font-family: "Crea Display";
+  src: url("./roboto-display-tr.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+}
+body {
+  --display: "Crea Display", Arial, sans-serif;
+}
+.hero h1,
+.title,
+.court-visual h3,
+.play-card h3 {
+  letter-spacing: -.02em;
+}
+.hero h1,
+.title {
+  line-height: .96;
+}
+.court-visual h3,
+.play-card h3 {
+  line-height: 1.1;
+}
+.hero h1 span,
+.title em {
+  letter-spacing: -.025em;
+}
+.hero h1 span {
+  margin-inline-start: 0;
+}
+
+/* Use the same face in the rest of this preview; keep editorial italic accents. */
+.atlas-mast h1,
+.portal-content h1,
+.portal-panel h1,
+.club-contact-heading h1,
+.club-location h2 {
+  letter-spacing: -.02em;
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+}
+.atlas-profile h2,
+.atlas-profile h3,
+.portal-panel h2,
+.club-contact-card h2,
+.club-reserve-strip h2,
+.club-archive-detail p {
+  font-family: var(--display);
+  letter-spacing: -.02em;
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+}
+.atlas-mast h1 em,
+.club-contact-heading h1 em,
+.club-location h2 em {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+.portal-content h1,
+.portal-panel h1,
+.portal-panel h2 {
+  font-family: var(--display);
+  font-weight: 800;
+}
